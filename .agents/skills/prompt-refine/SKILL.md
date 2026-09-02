@@ -23,11 +23,11 @@ Treat investigation findings, bug reports, stack traces, and proposed fixes as c
 3. Honor an explicit `simple`, `advanced`, `goal`, or `subagents` mode. If the requested mode is unknown, ask which of those four modes to use. Otherwise select one:
    - `simple` for a self-contained, bounded request.
    - `advanced` for multi-step work that needs context, boundaries, evidence, or validation made explicit.
-   - `goal` for an explicit `/goal` request or a persistent, multi-turn objective with a clear evidence-based finish line.
+   - `goal` for a persistent, multi-turn objective with an evidence-based finish line (or explicit host `/goal` mode).
    - `subagents` for multi-agent coordination plans where work is partitioned across isolated subagents without coordination or file-conflict friction.
 4. For `goal` and `subagents`, execute token-efficient target discovery before drafting:
    - **Trust User Inputs:** If the user's draft already specifies exact file paths, target modules, or validation commands, adopt them directly without redundant re-reading.
-   - **Targeted Verification:** Verify unconfirmed paths and commands using targeted discovery (`list_dir`, `grep_search`, small line-range reads). Never invent paths, scripts, or validation commands.
+   - **Targeted Verification:** Verify unconfirmed paths and commands using targeted discovery (directory listings, grep searches, small line-range reads). Never invent paths, scripts, or validation commands.
    - **Narrow Scope:** Focus strictly on direct touch sets, authoritative sources of truth, native validation commands, and pertinent documentation. Avoid sweeping unrelated files or test suites.
 5. Produce the prompt using the selected contract. State the outcome before the method, command direct execution on the codebase, remove duplicate instructions, and do not add unsupported facts.
 
@@ -58,9 +58,9 @@ State observed and expected behavior for bugs. State what must be preserved for 
 
 ### `goal`
 
-Produce one self-contained, outcome-first `/goal` operating contract that can continue across turns without widening authority. Focus on the observable destination, verifiable completion criteria, scope boundaries, and stopping rules rather than over-prescribing intermediate steps.
+Produce one self-contained, outcome-first persistent goal operating contract that can continue across turns without widening authority. Focus on the observable destination, verifiable completion criteria, scope boundaries, and stopping rules rather than over-prescribing intermediate steps.
 
-Core requirements for `/goal`:
+Core requirements for `goal`:
 - **Outcome-First:** Clearly define the observable objective and done criteria.
 - **Touch Set Governance:** Enforce confirmed in-scope paths (`Modify` / `Add`). Prohibit inspecting or modifying files outside this touch set without prior approval, with the sole exception of mandatory documentation synchronization.
 - **Documentation Synchronization:** Require identifying and updating the pertinent documentation describing changes made, or explicitly stating in the completion evidence that no pertinent documentation exists.
@@ -69,10 +69,10 @@ Core requirements for `/goal`:
 - **Honest Stopping Conditions:** Require stopping and asking when required decisions/credentials are missing, requirements conflict, or the same blocker persists after three distinct attempts.
 - **Length Constraint:** Keep the objective non-empty and strictly within 4,000 characters. Put longer specifications or briefs in a referenced file and point the goal to that file.
 
-#### `/goal` Template
+#### `goal` Template
 
 ```markdown
-/goal [Complete one observable outcome]. Done when [verification criteria].
+[Optional host prefix, e.g., /goal] [Complete one observable outcome]. Done when [verification criteria].
 
 Context:
 - Source of truth: [Exact plan, brief, issue, or authoritative file path.]
@@ -105,11 +105,11 @@ Produce a structured coordinator execution plan that delegates bounded, independ
 
 Core requirements for `subagents`:
 - **Parallelism & Delegation Criteria:** Delegate work to subagents only when parallelism, domain isolation, or independent judgment pays for coordination overhead. Keep tightly coupled edits with the coordinator or sequence them across strictly ordered phases.
-- **Model & Effort Configuration:** All delegated subagents must be explicitly defined with model `gpt-5.6-luna` and reasoning effort `max` (`model: gpt-5.6-luna`, `reasoning_effort: max`).
+- **Model & Effort Configuration:** Configure delegated subagents with a high-capacity reasoning model tier and high or max reasoning effort (or the host runtime's designated flagship reasoning configuration). Preserve any explicit user-specified model or tier.
 - **Disjoint Touch Sets (Zero Merge Conflicts):** Each subagent operates on a strictly partitioned, non-overlapping subset of files/directories. Never assign concurrent subagents to modify the same file or shared state.
 - **Bounded Worker Contract:** Every subagent specification must define:
   - `Subagent ID & Role` — clear identifier and architectural area.
-  - `Configuration` — `model: gpt-5.6-luna`, `reasoning_effort: max`.
+  - `Configuration` — capability tier (e.g., high-capacity reasoning tier) and reasoning effort (high/max), or user/host-specified model profile.
   - `Objective` — explicit, bounded task definition.
   - `Touch Set` — strict `Modify` / `Add` paths; forbidden from touching files outside this set.
   - `Input Context & Authorities` — relevant `AGENTS.md` rules, architectural contracts, and explicit schema paths.
@@ -128,7 +128,7 @@ Core requirements for `subagents`:
 ## Overview & Scope
 - Goal: [High-level outcome to achieve in the codebase]
 - Source of truth: [Exact PRD, spec, or architectural contract path]
-- Orchestration Rule: All delegated subagents run with `model: gpt-5.6-luna` and `reasoning_effort: max`. Subagents must never edit overlapping files concurrently.
+- Orchestration Rule: All delegated subagents run with high-capacity reasoning models and high/max reasoning effort (or user/host-specified configuration). Subagents must never edit overlapping files concurrently.
 
 ## Phase 1: Foundation & Shared Contracts (Sequential / Coordinator)
 - Primary targets: [Shared types, schemas, or migrations]
@@ -138,7 +138,7 @@ Core requirements for `subagents`:
 ## Phase 2: Parallel Subagent Delegation (Disjoint Touch Sets)
 
 ### Subagent 1: [Domain / Component A]
-- Configuration: `model: gpt-5.6-luna`, `reasoning_effort: max`
+- Configuration: [High-capacity reasoning tier / host flagship model], reasoning effort: [high/max]
 - Objective: [Concrete bounded task in Component A]
 - Touch set:
   - Modify: [Exact confirmed paths for Component A]
@@ -149,7 +149,7 @@ Core requirements for `subagents`:
 - Stopping rules: Stop and report blockers immediately; do not commit, push, or mutate external state.
 
 ### Subagent 2: [Domain / Component B]
-- Configuration: `model: gpt-5.6-luna`, `reasoning_effort: max`
+- Configuration: [High-capacity reasoning tier / host flagship model], reasoning effort: [high/max]
 - Objective: [Concrete bounded task in Component B]
 - Touch set:
   - Modify: [Exact confirmed paths for Component B]
@@ -166,6 +166,20 @@ Core requirements for `subagents`:
 - Completion Evidence: Observable verification output and git diff summary.
 ```
 
+## Optional Host Adapters
+
+Integrations with specific platforms or execution runtimes are optional adapters. Keep host implementations outside the portable skill package:
+
+### Google Antigravity (`agy` CLI, Antigravity IDE, Antigravity 2.0)
+- **Goal Mode Adapter:** Prefix the enhanced prompt with the `/goal` slash command in the chat canvas or CLI to run as a persistent autonomous objective.
+- **Subagents Adapter:** Coordinator dispatches workers via `invoke_subagent` or the Auxiliary Pane.
+- **Model Adapter:** Map high-capacity reasoning tiers to flagship Gemini models (e.g., Gemini 3.8 / Pro) configured via project settings or `~/.gemini/antigravity-cli/settings.json`.
+
+### OpenAI Codex / Agents SDK
+- **Goal Mode Adapter:** Supply the prompt as a persistent task objective or session directive.
+- **Subagents Adapter:** Delegate work using the Agents SDK, multi-agent orchestrations, or CLI worker sessions.
+- **Model Adapter:** Map high-capacity reasoning tiers to OpenAI frontier reasoning models (e.g., GPT-5 class / o-series) with reasoning effort configured via runtime parameters (`reasoning_effort: high` or `max`).
+
 ## Required Output
 
 After all material questions are resolved, return these two sections, followed by `Assumptions` only when a material assumption was necessary:
@@ -174,7 +188,7 @@ After all material questions are resolved, return these two sections, followed b
 2. `Enhanced Prompt` — copy-ready and enclosed in a code block.
 3. `Assumptions` — include only when a material assumption was necessary.
 
-Do not recommend a model or reasoning effort for `simple`, `advanced`, or `goal` modes. For `subagents` mode, subagent delegation specs explicitly enforce `gpt-5.6-luna` with `reasoning_effort: max`. Do not execute the work described by the enhanced prompt.
+Do not recommend a model or reasoning effort for `simple`, `advanced`, or `goal` modes unless requested. For `subagents` mode, subagent delegation specs define the required capability tier (high-capacity reasoning tier) and reasoning effort (high/max), or adopt the user-specified model profile. Do not execute the work described by the enhanced prompt.
 
 ## Quality Check
 
@@ -191,9 +205,10 @@ Before delivery, confirm that the prompt:
 - for `goal`, provides verifiable finish lines with fallback evidence rules and honest stop-and-ask conditions (including a blocker threshold);
 - for `goal`, keeps the objective strictly within 4,000 characters;
 - for `subagents`, enforces strictly disjoint touch sets across concurrent subagents (zero write collisions);
-- for `subagents`, configures all delegated subagents as `gpt-5.6-luna` with reasoning effort `max`;
+- for `subagents`, configures delegated subagents with a high-capacity reasoning tier and high/max reasoning effort (or user/host-specified model profile);
 - for `subagents`, structures execution into dependency-ordered phases with an explicit coordinator integration gate;
 - for `subagents`, restricts subagents from unauthorized external actions, git pushes, or out-of-scope edits;
 - requires pertinent documentation synchronization for repository edits;
-- asks for approval before material scope expansion; and
+- asks for approval before material scope expansion;
+- adheres to platform-neutrality rules and separates host-specific conventions into optional adapters; and
 - is no longer than necessary.
