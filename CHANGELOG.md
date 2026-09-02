@@ -14,6 +14,7 @@ Versioning.
 
 ### Changed
 
+- Make `prompt-refine` platform-neutral: decouple `goal` mode from mandatory slash command syntax, replace proprietary model lock-in (`gpt-5.6-luna`) in `subagents` mode with generic capability tiers and reasoning effort profiles, and document Google Antigravity and OpenAI Codex integrations as optional host adapters.
 - Extend `prompt-refine` with a dedicated `subagents` mode for multi-agent coordination, explicit touch set governance, and a structured `/goal` template.
 - Update `codex-session-recovery` helper script to use `os.walk` for deep directory traversal and support optional archived session inspection.
 - Update `README.md` with individual skill installation commands and updated catalog listings.
