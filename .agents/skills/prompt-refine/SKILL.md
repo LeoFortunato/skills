@@ -1,6 +1,6 @@
 ---
 name: prompt-refine
-description: Refine a draft prompt, task description, bug report, or debugging finding into a precise copy-ready prompt. Use when the user asks to improve or structure a prompt, turn findings into an implementation prompt, or create a persistent goal mode objective. Do not execute the finished task itself.
+description: Refine a draft prompt, task description, bug report, or debugging finding into a precise copy-ready prompt. Use when the user asks to improve or structure a prompt, turn findings into an implementation prompt, create a persistent goal mode objective, or orchestrate subagent plans. Do not execute the finished task itself.
 metadata:
   author: Leonardo Fortunato
   license: MIT
@@ -20,11 +20,12 @@ Treat investigation findings, bug reports, stack traces, and proposed fixes as c
 
 1. Unwrap any meta-prompt phrasing and identify the underlying outcome, known context or evidence, constraints, success criteria, validation, and whether the user requested a mode.
 2. If information missing from the request would materially change the work, ask up to three concise questions and stop. Ask only the questions; do not select a mode or draft a prompt yet.
-3. Honor an explicit `simple`, `advanced`, or `goal` mode. If the requested mode is unknown, ask which of those three modes to use. Otherwise select one:
+3. Honor an explicit `simple`, `advanced`, `goal`, or `subagents` mode. If the requested mode is unknown, ask which of those four modes to use. Otherwise select one:
    - `simple` for a self-contained, bounded request.
    - `advanced` for multi-step work that needs context, boundaries, evidence, or validation made explicit.
    - `goal` for an explicit `/goal` request or a persistent, multi-turn objective with a clear evidence-based finish line.
-4. For `goal`, execute token-efficient target discovery before drafting:
+   - `subagents` for multi-agent coordination plans where work is partitioned across isolated subagents without coordination or file-conflict friction.
+4. For `goal` and `subagents`, execute token-efficient target discovery before drafting:
    - **Trust User Inputs:** If the user's draft already specifies exact file paths, target modules, or validation commands, adopt them directly without redundant re-reading.
    - **Targeted Verification:** Verify unconfirmed paths and commands using targeted discovery (`list_dir`, `grep_search`, small line-range reads). Never invent paths, scripts, or validation commands.
    - **Narrow Scope:** Focus strictly on direct touch sets, authoritative sources of truth, native validation commands, and pertinent documentation. Avoid sweeping unrelated files or test suites.
@@ -98,15 +99,82 @@ Stop and ask:
 - Work requires an action outside authorized scope, or the same blocker persists after three distinct attempts.
 ```
 
+### `subagents`
+
+Produce a structured coordinator execution plan that delegates bounded, independent work across isolated subagents without coordination or file-conflict friction.
+
+Core requirements for `subagents`:
+- **Parallelism & Delegation Criteria:** Delegate work to subagents only when parallelism, domain isolation, or independent judgment pays for coordination overhead. Keep tightly coupled edits with the coordinator or sequence them across strictly ordered phases.
+- **Model & Effort Configuration:** All delegated subagents must be explicitly defined with model `gpt-5.6-luna` and reasoning effort `max` (`model: gpt-5.6-luna`, `reasoning_effort: max`).
+- **Disjoint Touch Sets (Zero Merge Conflicts):** Each subagent operates on a strictly partitioned, non-overlapping subset of files/directories. Never assign concurrent subagents to modify the same file or shared state.
+- **Bounded Worker Contract:** Every subagent specification must define:
+  - `Subagent ID & Role` — clear identifier and architectural area.
+  - `Configuration` — `model: gpt-5.6-luna`, `reasoning_effort: max`.
+  - `Objective` — explicit, bounded task definition.
+  - `Touch Set` — strict `Modify` / `Add` paths; forbidden from touching files outside this set.
+  - `Input Context & Authorities` — relevant `AGENTS.md` rules, architectural contracts, and explicit schema paths.
+  - `Local Validation` — exact repository-native command for the subagent's scope.
+  - `Stopping & Escalation Rules` — forbidden from pushing to Git, modifying external environments, or executing destructive actions; must report blockers immediately to the coordinator.
+- **Phased Dependency Graph:**
+  - **Phase 1 (Foundation & Shared Contracts):** Sequential baseline setup, types, or schemas needed before worker dispatch.
+  - **Phase 2 (Parallel Subagent Execution):** Independent subagents running concurrently on strictly disjoint touch sets.
+  - **Phase 3 (Coordinator Integration Gate):** Coordinator verifies worker outputs, reconciles cross-cutting seams, runs repository-wide validation, updates documentation, and stages atomic changes.
+
+#### `subagents` Template
+
+```markdown
+# Coordinator Plan: [Observable Objective]
+
+## Overview & Scope
+- Goal: [High-level outcome to achieve in the codebase]
+- Source of truth: [Exact PRD, spec, or architectural contract path]
+- Orchestration Rule: All delegated subagents run with `model: gpt-5.6-luna` and `reasoning_effort: max`. Subagents must never edit overlapping files concurrently.
+
+## Phase 1: Foundation & Shared Contracts (Sequential / Coordinator)
+- Primary targets: [Shared types, schemas, or migrations]
+- Actions: [Establish foundational contracts before worker dispatch]
+- Validation: Run `[native typecheck/lint command]`
+
+## Phase 2: Parallel Subagent Delegation (Disjoint Touch Sets)
+
+### Subagent 1: [Domain / Component A]
+- Configuration: `model: gpt-5.6-luna`, `reasoning_effort: max`
+- Objective: [Concrete bounded task in Component A]
+- Touch set:
+  - Modify: [Exact confirmed paths for Component A]
+  - Add: [Exact confirmed new paths for Component A]
+  - Do NOT touch any files assigned to other subagents or outside this list.
+- Context & Guidelines: Adhere to repository `AGENTS.md` conventions for Component A.
+- Local Validation: Run `[exact native test/lint command for Component A]`.
+- Stopping rules: Stop and report blockers immediately; do not commit, push, or mutate external state.
+
+### Subagent 2: [Domain / Component B]
+- Configuration: `model: gpt-5.6-luna`, `reasoning_effort: max`
+- Objective: [Concrete bounded task in Component B]
+- Touch set:
+  - Modify: [Exact confirmed paths for Component B]
+  - Add: [Exact confirmed new paths for Component B]
+  - Do NOT touch any files assigned to other subagents or outside this list.
+- Context & Guidelines: Adhere to repository `AGENTS.md` conventions for Component B.
+- Local Validation: Run `[exact native test/lint command for Component B]`.
+- Stopping rules: Stop and report blockers immediately; do not commit, push, or mutate external state.
+
+## Phase 3: Integration & Coordinator Verification Gate
+- Coordinator Review: Verify all subagent outputs and diffs against architectural contracts.
+- Integration Validation: Run `[repository-wide validation / CI gate command]`.
+- Documentation Synchronization: Identify and update pertinent documentation (`docs/`) describing changes made, or confirm none exists.
+- Completion Evidence: Observable verification output and git diff summary.
+```
+
 ## Required Output
 
 After all material questions are resolved, return these two sections, followed by `Assumptions` only when a material assumption was necessary:
 
-1. `Selected Mode` — `simple`, `advanced`, or `goal`, followed by one concise classification sentence.
+1. `Selected Mode` — `simple`, `advanced`, `goal`, or `subagents`, followed by one concise classification sentence.
 2. `Enhanced Prompt` — copy-ready and enclosed in a code block.
 3. `Assumptions` — include only when a material assumption was necessary.
 
-Do not recommend a model or reasoning effort. Do not execute the work described by the enhanced prompt.
+Do not recommend a model or reasoning effort for `simple`, `advanced`, or `goal` modes. For `subagents` mode, subagent delegation specs explicitly enforce `gpt-5.6-luna` with `reasoning_effort: max`. Do not execute the work described by the enhanced prompt.
 
 ## Quality Check
 
@@ -122,6 +190,10 @@ Before delivery, confirm that the prompt:
 - for `goal`, defines explicit *ask-before* gates for destructive actions, credentials, remote operations, and scope expansions;
 - for `goal`, provides verifiable finish lines with fallback evidence rules and honest stop-and-ask conditions (including a blocker threshold);
 - for `goal`, keeps the objective strictly within 4,000 characters;
+- for `subagents`, enforces strictly disjoint touch sets across concurrent subagents (zero write collisions);
+- for `subagents`, configures all delegated subagents as `gpt-5.6-luna` with reasoning effort `max`;
+- for `subagents`, structures execution into dependency-ordered phases with an explicit coordinator integration gate;
+- for `subagents`, restricts subagents from unauthorized external actions, git pushes, or out-of-scope edits;
 - requires pertinent documentation synchronization for repository edits;
 - asks for approval before material scope expansion; and
 - is no longer than necessary.
