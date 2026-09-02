@@ -10,6 +10,14 @@ Versioning.
 ### Added
 
 - Add `codex-session-recovery` skill for listing and inspecting previous Codex conversation history scoped to the current repository from local `~/.codex` session logs.
+- Add `dsh-find-simplifications` skill for evidence-backed codebase simplification, dead surface audits, and structured simplification proposals (adapted from DeepSeek Harness).
+
+### Changed
+
+- Extend `prompt-refine` with a dedicated `subagents` mode for multi-agent coordination, explicit touch set governance, and a structured `/goal` template.
+- Update `codex-session-recovery` helper script to use `os.walk` for deep directory traversal and support optional archived session inspection.
+- Update `README.md` with individual skill installation commands and updated catalog listings.
+- Add source references attributing `dsh-find-simplifications` to DeepSeek Harness.
 
 ## [0.3.0] - 2026-08-13
 

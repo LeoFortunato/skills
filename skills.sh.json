@@ -21,6 +21,13 @@
       ]
     },
     {
+      "title": "Codebase Simplification & Refactoring",
+      "description": "Skills for finding dead surfaces, evaluating built-ins, and writing structured simplification proposals.",
+      "skills": [
+        "dsh-find-simplifications"
+      ]
+    },
+    {
       "title": "Background Processing & Queues",
       "description": "Skills for implementing and managing asynchronous workers and job queues.",
       "skills": [

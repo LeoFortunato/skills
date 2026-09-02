@@ -1,6 +1,10 @@
 ---
 name: dsh-find-simplifications
 description: "Find non-obvious codebase simplification candidates, audit speculative or dead surfaces, evaluate hand-rolled code against dependencies and platform builtins, write structured simplification proposals, or consolidate superseded architectural decisions."
+metadata:
+  author: Leonardo Fortunato
+  license: MIT
+  source: https://github.com/deepseek-ai/deepseek-harness
 ---
 
 # Codebase Simplification Guide

@@ -39,6 +39,18 @@ npx skills add LeoFortunato/skills --skill domain-modeling
 
 *Note: Adapted from [Matt Pocock's skills repository](https://github.com/mattpocock/skills/tree/main).*
 
+### `dsh-find-simplifications`
+
+Finds non-obvious codebase simplification candidates, audits speculative or
+dead surfaces, evaluates hand-rolled code against dependencies and platform
+built-ins, and creates structured simplification proposals.
+
+```bash
+npx skills add LeoFortunato/skills --skill dsh-find-simplifications
+```
+
+*Note: Adapted from [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness).*
+
 ### `goal-prompt-writer`
 
 Creates, reviews, and refines durable prompts for long-running coding work. It
@@ -84,8 +96,8 @@ npx skills add LeoFortunato/skills --skill prompt-enhancer
 ### `prompt-refine`
 
 Refines draft prompts, task descriptions, bug reports, and debug findings into
-concise, copy-ready prompt contracts across `simple`, `advanced`, and `goal`
-modes without meta-prompt framing.
+concise, copy-ready prompt contracts across `simple`, `advanced`, `goal`, and
+`subagents` modes without meta-prompt framing.
 
 ```bash
 npx skills add LeoFortunato/skills --skill prompt-refine
