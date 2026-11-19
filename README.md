@@ -127,6 +127,12 @@ official ASD-STE100 certification or compliance.
 npx skills add LeoFortunato/skills --skill technical-english-writer-asd-ste100
 ```
 
+### `zoho-mail-mcp`
+
+Uses a connected first-party Zoho Mail MCP server to read and organize mail,
+manage folders and filters, and draft or send messages. See the
+[skill instructions](.agents/skills/zoho-mail-mcp/SKILL.md) for the official tool catalog.
+
 ## Adding a skill
 
 1. Create `.agents/skills/<skill-name>/` using a short, kebab-case skill name.
