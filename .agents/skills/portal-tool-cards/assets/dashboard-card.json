@@ -1,0 +1,16 @@
+{
+  "name": "Painel de indicadores",
+  "description": "Acompanhe indicadores consolidados, métricas operacionais e tendências para suporte à tomada de decisão.",
+  "company": "example-brand",
+  "type": "web",
+  "category": "dashboard",
+  "stage": "finalizado",
+  "status": "active",
+  "order": 100,
+  "entry": "index.html",
+  "publish": [
+    "index.html",
+    "style.css",
+    "assets"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Organizador de anexos",
+  "description": "Organize cópias dos anexos na pasta escolhida, preservando os arquivos existentes.",
+  "company": "example-brand",
+  "type": "local",
+  "category": "ferramenta",
+  "stage": "finalizado",
+  "status": "active",
+  "order": 100,
+  "download": "dist/Organizador-Anexos-1.0.0.zip",
+  "publish": [
+    "dist/Organizador-Anexos-1.0.0.zip"
+  ],
+  "instructions": "1. Extraia o pacote pronto para uma pasta local.\n2. Siga as instruções de instalação incluídas no pacote.\n3. Abra o aplicativo, escolha a pasta de trabalho e confira os arquivos antes de iniciar."
+}

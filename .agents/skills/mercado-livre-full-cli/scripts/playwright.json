@@ -1,0 +1,5 @@
+{
+  "console": { "level": "error" },
+  "imageResponses": "omit",
+  "saveSession": false
+}

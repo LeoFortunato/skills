@@ -3,49 +3,87 @@
   "notGrouped": "bottom",
   "groupings": [
     {
-      "title": "Agent Workflows & Prompt Engineering",
-      "description": "Skills for defining bounded and verifiable agent work, prompts, and alignment interviews.",
+      "title": "Agent Workflows, Prompts & Skill Authoring",
+      "description": "Skills for defining bounded and verifiable agent work, prompts, alignment interviews, session recovery, and skill authoring.",
       "skills": [
         "codex-session-recovery",
         "goal-prompt-writer",
         "grilling",
+        "orchestrate",
         "prompt-enhancer",
-        "prompt-refine"
+        "prompt-refine",
+        "skill-factory"
       ]
     },
     {
-      "title": "Architecture & Domain Modeling",
-      "description": "Skills for building ubiquitous language, context maps, and architectural decision records.",
+      "title": "Architecture, Design & Refactoring",
+      "description": "Skills for ubiquitous language, context maps, architectural decision records, portal governance, design patterns, and codebase simplification.",
       "skills": [
-        "domain-modeling"
+        "domain-modeling",
+        "dsh-find-simplifications",
+        "portal-tool-cards",
+        "python-design-patterns"
       ]
     },
     {
-      "title": "Codebase Simplification & Refactoring",
-      "description": "Skills for finding dead surfaces, evaluating built-ins, and writing structured simplification proposals.",
+      "title": "UI, Documentation & Writing",
+      "description": "Skills for controlled technical English, natural Brazilian Portuguese copy, corporate manuals, repository knowledge bases, research notes, and plain CSS UI design.",
       "skills": [
-        "dsh-find-simplifications"
+        "better-portuguese",
+        "manual-generator",
+        "repo-knowledge-base",
+        "research",
+        "technical-english-writer-asd-ste100",
+        "ui-design"
       ]
     },
     {
-      "title": "Background Processing & Queues",
-      "description": "Skills for implementing and managing asynchronous workers and job queues.",
+      "title": "Data, Office & MCP Integrations",
+      "description": "Skills for tabular analysis, Office document processing, public-data queries, and mail workflows via MCP.",
       "skills": [
-        "rq-redis-queue"
+        "mcp-brasil-public-apis",
+        "office-mcp",
+        "pandas-pro",
+        "xlsx-manipulation",
+        "zoho-mail-mcp"
       ]
     },
     {
-      "title": "Validation & Business Rules",
-      "description": "Skills for regional data validation and compliance rules.",
+      "title": "ML Cloud, Kaggle & Training Infrastructure",
+      "description": "Skills for reproducible training scripts, checkpoint inspection, Kaggle workflows, Lightning AI, and Modal cloud GPU training.",
       "skills": [
-        "new-cnpj-validation"
+        "crie-script",
+        "kaggle-cli",
+        "lightning-jobs",
+        "lightning-run-inspector",
+        "lightning-studio-bootstrap",
+        "lightning-studios",
+        "local-run-inspector",
+        "modal-bootstrap",
+        "modal-training",
+        "nvidia-kaggle-skill"
       ]
     },
     {
-      "title": "Documentation",
-      "description": "Skills for clear and consistent technical documentation.",
+      "title": "Background Processing, Networking & Validation",
+      "description": "Skills for asynchronous job queues, Brazilian financial and tax ID rules, and private Tailscale networking.",
       "skills": [
-        "technical-english-writer-asd-ste100"
+        "brazilian-financial-integration",
+        "new-cnpj-validation",
+        "rq-redis-queue",
+        "tailscale-windows"
+      ]
+    },
+    {
+      "title": "E-commerce, Marketplaces & Product Strategy",
+      "description": "Skills for motorcycle parts SKU reconciliation, Mercado Livre Full operations, product photography prompts, marketing context, and feasibility studies.",
+      "skills": [
+        "catalogo-motopecas-sku",
+        "image-ecommerce",
+        "mercado-livre-full-cli",
+        "mercado-livre-full-motopecas",
+        "product-marketing",
+        "product-review"
       ]
     }
   ]

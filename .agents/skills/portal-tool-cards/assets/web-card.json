@@ -1,0 +1,24 @@
+{
+  "name": "Conferência de despesas",
+  "description": "Confira os lançamentos e identifique despesas que precisam de revisão.",
+  "company": "example-brand",
+  "type": "web",
+  "category": "ferramenta",
+  "stage": "finalizado",
+  "status": "active",
+  "order": 100,
+  "entry": "index.html",
+  "publish": [
+    "index.html",
+    "style.css",
+    "assets",
+    "revisao.html"
+  ],
+  "related_links": [
+    {
+      "name": "Revisão de despesas",
+      "path": "revisao.html",
+      "prototype": true
+    }
+  ]
+}
