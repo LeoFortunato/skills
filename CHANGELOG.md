@@ -9,6 +9,7 @@ Versioning.
 
 ### Added
 
+- Add and adapt 11 skills for Brazilian personal finance, portfolio management, spreadsheets, PDFs, and decision tracking: `asset-allocation`, `audit-xls`, `clean-data-xls`, `doc-coauthoring`, `financial-planning-workflow`, `fixed-income-portfolio`, `pdf`, `portfolio-monitoring`, `rebalancing`, `recording-decisions`, and `yfinance-data`.
 - Add `codex-session-recovery` skill for listing and inspecting previous Codex conversation history scoped to the current repository from local `~/.codex` session logs.
 - Add `dsh-find-simplifications` skill for evidence-backed codebase simplification, dead surface audits, and structured simplification proposals (adapted from DeepSeek Harness).
 

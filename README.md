@@ -17,6 +17,30 @@ npx skills add LeoFortunato/skills --list
 
 ## Available skills
 
+### `asset-allocation`
+
+Determines strategic and tactical capital allocation across asset classes (MVO,
+Black-Litterman, risk parity, glide paths, core-satellite), adapted for
+Brazilian asset classes, high real interest rates, and local tax/liquidity rules.
+
+```bash
+npx skills add LeoFortunato/skills --skill asset-allocation
+```
+
+*Note: Adapted for Brazil from [joellewis/finance_skills](https://github.com/joellewis/finance_skills).*
+
+### `audit-xls`
+
+Audits spreadsheets for formula errors, hardcodes, and financial-model
+integrity, adapted for Brazilian numeric/date locales, 252-business-day
+compounding, gross/net IRPF bases, and FGC limits.
+
+```bash
+npx skills add LeoFortunato/skills --skill audit-xls
+```
+
+*Note: Adapted for Brazil from [anthropics/financial-services](https://github.com/anthropics/financial-services).*
+
 ### `better-portuguese`
 
 Writes, revises, or translates online copy in natural Brazilian Portuguese,
@@ -48,6 +72,18 @@ commercial SKU records by manufacturer part number.
 npx skills add LeoFortunato/skills --skill catalogo-motopecas-sku
 ```
 
+### `clean-data-xls`
+
+Cleans messy spreadsheet data (whitespace, casing, numbers-as-text, dates,
+duplicates, encoding), adapted for Brazilian bank/brokerage CSV/XLSX exports,
+`R$` formatting, `DD/MM/AAAA` dates, and B3 ticker normalization.
+
+```bash
+npx skills add LeoFortunato/skills --skill clean-data-xls
+```
+
+*Note: Adapted for Brazil from [anthropics/financial-services](https://github.com/anthropics/financial-services).*
+
 ### `codex-session-recovery`
 
 Lists and accesses previous Codex sessions scoped to the current repository from
@@ -67,6 +103,18 @@ overhead, and incremental seed management.
 ```bash
 npx skills add LeoFortunato/skills --skill crie-script
 ```
+
+### `doc-coauthoring`
+
+Structured three-stage workflow (context gathering, iterative refinement,
+reader testing) for co-authoring documentation, adapted for PT-BR financial
+plans, IPS documents, and decision records.
+
+```bash
+npx skills add LeoFortunato/skills --skill doc-coauthoring
+```
+
+*Note: Adapted for Brazil from [anthropics/skills](https://github.com/anthropics/skills).*
 
 ### `domain-modeling`
 
@@ -91,6 +139,30 @@ npx skills add LeoFortunato/skills --skill dsh-find-simplifications
 ```
 
 *Note: Adapted from [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness).*
+
+### `financial-planning-workflow`
+
+Orchestrates comprehensive personal financial planning (cash flow, retirement,
+scenarios, estate, insurance), adapted for Brazil (INSS, PGBL/VGBL, IRPF,
+come-cotas, Tesouro Direto, ITCMD, and BRL conventions).
+
+```bash
+npx skills add LeoFortunato/skills --skill financial-planning-workflow
+```
+
+*Note: Adapted for Brazil from [joellewis/finance_skills](https://github.com/joellewis/finance_skills).*
+
+### `fixed-income-portfolio`
+
+Reviews fixed-income portfolios (pricing, duration, DV01, cashflow waterfalls,
+rate scenarios), adapted for Brazilian instruments (Tesouro Direto, CDB,
+LCI/LCA, CRI/CRA, Debêntures), DU/252, CDI/IPCA/IMA-B, IR regressivo, and FGC.
+
+```bash
+npx skills add LeoFortunato/skills --skill fixed-income-portfolio
+```
+
+*Note: Adapted for Brazil from [anthropics/financial-services](https://github.com/anthropics/financial-services).*
 
 ### `goal-prompt-writer`
 
@@ -300,6 +372,30 @@ npx skills add LeoFortunato/skills --skill pandas-pro
 
 *Note: Adapted from [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/main/skills/pandas-pro).*
 
+### `pdf`
+
+Extracts text and tables, merges, splits, OCRs, and generates PDFs, adapted for
+Brazilian bank/brokerage statements, SINACOR notes, B3 reports, PT-BR OCR,
+and local privacy boundaries.
+
+```bash
+npx skills add LeoFortunato/skills --skill pdf
+```
+
+*Note: Adapted for Brazil from [anthropics/skills](https://github.com/anthropics/skills).*
+
+### `portfolio-monitoring`
+
+Tracks and analyzes portfolio and company performance against plan, adapted for
+personal Brazilian portfolios (BRL, nominal vs. real IPCA, gross vs. net,
+CDI/IBOV/IFIX benchmarks, FGC concentration) and B3/FII KPIs.
+
+```bash
+npx skills add LeoFortunato/skills --skill portfolio-monitoring
+```
+
+*Note: Adapted for Brazil from [anthropics/financial-services](https://github.com/anthropics/financial-services).*
+
 ### `portal-tool-cards`
 
 Governance and engineering guide for registering, classifying, and validating
@@ -359,6 +455,30 @@ npx skills add LeoFortunato/skills --skill python-design-patterns
 ```
 
 *Note: Adapted from [wshobson/agents](https://github.com/wshobson/agents).*
+
+### `rebalancing`
+
+Maintains target portfolio allocations using calendar, threshold, and
+tax-efficient strategies, adapted for Brazil (cash-flow rebalancing, R$ 20k/month
+stock exemption, loss carryforward buckets, PGBL/VGBL portability, no wash-sale rule).
+
+```bash
+npx skills add LeoFortunato/skills --skill rebalancing
+```
+
+*Note: Adapted for Brazil from [joellewis/finance_skills](https://github.com/joellewis/finance_skills).*
+
+### `recording-decisions`
+
+Append-only ADR and decision-log formats for traceable decision history,
+adapted for PT-BR financial and long-term planning decisions with explicit
+assumptions, BRL amounts, alternatives, and review triggers.
+
+```bash
+npx skills add LeoFortunato/skills --skill recording-decisions
+```
+
+*Note: Adapted for Brazil from [riekelt/technical-writer](https://github.com/riekelt/technical-writer).*
 
 ### `repo-knowledge-base`
 
@@ -456,6 +576,18 @@ tool catalog.
 ```bash
 npx skills add LeoFortunato/skills --skill zoho-mail-mcp
 ```
+
+### `yfinance-data`
+
+Fetches quotes, historical OHLCV, financial statements, dividends, and market
+data with `yfinance`, adapted for B3 `.SA` tickers, `^BVSP`, `USDBRL=X`,
+`America/Sao_Paulo` timezone, and local data caveats.
+
+```bash
+npx skills add LeoFortunato/skills --skill yfinance-data
+```
+
+*Note: Adapted for Brazil from [himself65/finance-skills](https://github.com/himself65/finance-skills).*
 
 ## Adding a skill
 

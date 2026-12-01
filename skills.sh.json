@@ -22,7 +22,8 @@
         "domain-modeling",
         "dsh-find-simplifications",
         "portal-tool-cards",
-        "python-design-patterns"
+        "python-design-patterns",
+        "recording-decisions"
       ]
     },
     {
@@ -30,6 +31,7 @@
       "description": "Skills for controlled technical English, natural Brazilian Portuguese copy, corporate manuals, repository knowledge bases, research notes, and plain CSS UI design.",
       "skills": [
         "better-portuguese",
+        "doc-coauthoring",
         "manual-generator",
         "repo-knowledge-base",
         "research",
@@ -41,11 +43,26 @@
       "title": "Data, Office & MCP Integrations",
       "description": "Skills for tabular analysis, Office document processing, public-data queries, and mail workflows via MCP.",
       "skills": [
+        "audit-xls",
+        "clean-data-xls",
         "mcp-brasil-public-apis",
         "office-mcp",
         "pandas-pro",
+        "pdf",
         "xlsx-manipulation",
         "zoho-mail-mcp"
+      ]
+    },
+    {
+      "title": "Brazilian Personal Finance & Portfolio",
+      "description": "Skills adapted for Brazilian financial planning, fixed income, asset allocation, rebalancing, portfolio monitoring, and B3/global market data.",
+      "skills": [
+        "asset-allocation",
+        "financial-planning-workflow",
+        "fixed-income-portfolio",
+        "portfolio-monitoring",
+        "rebalancing",
+        "yfinance-data"
       ]
     },
     {
