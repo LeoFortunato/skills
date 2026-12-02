@@ -1,4 +1,4 @@
-# PIX e Integração API Banco do Brasil
+# Pix and Banco do Brasil API Integration
 
 ### 4. PIX Payment Integration
 

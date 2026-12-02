@@ -15,6 +15,7 @@ Versioning.
 
 ### Changed
 
+- Sync and adapt repository-agnostic updates from Edual across 7 skills: `pandas-pro` (`pandas` 2.0+ Brazilian ETL/reconciliation guides), `xlsx-manipulation` (`.xlsm`, `data_only=True` guard, BR formats, English formulas), `ui-design` (WCAG 2.2 AA, `44px` touch targets, `ux-audit-checklist.md`), `better-portuguese` (English reference guides and executive memo scope), `research` (concise ~300-word structure and dated citations), `repo-knowledge-base` (`audit_docs.py` `--strict`, link/empty-README checks, expanded secret patterns), and `brazilian-financial-integration` (English reference titles).
 - Make `prompt-refine` platform-neutral: decouple `goal` mode from mandatory slash command syntax, replace proprietary model lock-in (`gpt-5.6-luna`) in `subagents` mode with generic capability tiers and reasoning effort profiles, and document Google Antigravity and OpenAI Codex integrations as optional host adapters.
 - Extend `prompt-refine` with a dedicated `subagents` mode for multi-agent coordination, explicit touch set governance, and a structured `/goal` template.
 - Update `codex-session-recovery` helper script to use `os.walk` for deep directory traversal and support optional archived session inspection.

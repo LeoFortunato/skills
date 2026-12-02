@@ -1,4 +1,4 @@
-# Cálculo de Parcelamento e Juros
+# Installment and Interest Calculation
 
 ### 6. Parcelamento (Installment) Calculation
 

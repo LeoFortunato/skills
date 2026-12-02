@@ -1,4 +1,4 @@
-# CPF, CNPJ e Formatação de Moeda
+# CPF, CNPJ, and Currency Formatting
 
 ### 1. CPF/CNPJ Validation
 

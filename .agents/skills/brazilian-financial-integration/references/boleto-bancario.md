@@ -1,4 +1,4 @@
-# Boleto Bancário e Código de Barras
+# Boleto Bancário and Barcode Generation
 
 ### 2. Boleto Entity and Generation
 

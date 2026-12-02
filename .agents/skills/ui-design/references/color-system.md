@@ -1,40 +1,40 @@
-# Sistema de Cores e Acessibilidade
+# Color System & WCAG 2.2 AA Contrast
 
-Diretrizes para aplicação de cores, papéis semânticos, suporte a múltiplas marcas/temas e conformidade de contraste WCAG 2.1 AA. Consulte os tokens ou folhas de estilo do projeto ativo como fonte canônica quando existentes.
+Guidelines for multi-brand color scoping, semantic state roles, and WCAG 2.2 AA contrast compliance. Consult the active project's design tokens or stylesheets as canonical authority when present.
 
-## 1. Estrutura Multi-Marca por Escopo (`data-brand`)
+## 1. Multi-Brand Scoping (`data-brand`)
 
-Separe temas ou marcas usando atributos na raiz (`:root[data-brand="<marca>"]`) mapeados para tokens semânticos:
+Isolate themes or brands with root attributes (`:root[data-brand="<brand>"]`) mapped to semantic tokens:
 
-### Exemplo de Tema Claro (`:root[data-brand="brand-light"]`)
-- **Primária / Ação:** Cor de destaque com alto contraste para botões principais e chamadas para ação.
-- **Secundária / Texto:** Tom escuro profundo para texto principal sobre fundo claro e cabeçalhos.
-- **Texto Secundário:** Cinza neutro legível sobre superfícies brancas (razão ≥ 4.5:1).
-- **Fundo Claro (Canvas):** Cinza muito claro (ex.: `#F2F3F5`) para fundo geral da página.
-- **Superfície:** `#FFFFFF` para cards, painéis e tabelas.
+### Light Theme Pattern (`:root[data-brand="brand-light"]`)
+- **Primary / Action:** High-contrast accent for primary CTAs (pair bright accents like yellow with dark text and borders).
+- **Secondary / Text:** Deep dark tone for body text on light surfaces and headings.
+- **Secondary Text:** Readable neutral gray on white surfaces (`>= 4.5:1`; avoid low-contrast grays on light-gray canvases).
+- **Canvas:** Very light neutral (e.g., `#F2F3F5`) for page background.
+- **Surface:** `#FFFFFF` for cards, panels, and tables.
 
-### Exemplo de Tema Escuro (`:root[data-brand="brand-dark"]`)
-- **Fundo Principal (Canvas):** `#000000` ou tom escuro profundo.
-- **Superfície Escura:** `#111111` ou `#222222` para cards e divisores.
-- **Texto Principal:** `#FFFFFF` para leitura confortável em fundos escuros.
-- **Neutro Médio:** `#646464` para bordas e detalhes em superfícies claras.
-- **Neutro Claro:** `#CCCCCC` ou `#999999` para textos secundários sobre fundo escuro.
+### Dark Theme Pattern (`:root[data-brand="brand-dark"]`)
+- **Canvas:** `#000000` or deep dark neutral.
+- **Dark Surface:** `#111111` or `#222222` for cards and dividers (or explicit inverse `#FFFFFF` cards).
+- **Primary Text:** `#FFFFFF` for readable foreground text on dark surfaces.
+- **Mid Neutral:** `#646464` for borders and details on light surfaces.
+- **Light Neutral:** `#CCCCCC` or `#999999` for secondary text on dark backgrounds.
 
-## 2. Cores Semânticas de Estado
+## 2. Semantic State Colors (Brand-Neutral)
 
-Devem ser independentes da marca da empresa e sempre acompanhadas por texto explicativo ou ícone legível:
+Keep state colors independent of brand identity and always pair color with text, icon, or shape:
 
-| Papel | Tom Sugerido | Uso |
-|---|---|---|
-| **Sucesso** | `#1B7F45` (texto/borda) / `#E8F5ED` (fundo) | Confirmações, cálculos validados, registros corretos |
-| **Aviso** | `#9E6500` (texto/borda) / `#FEF6E7` (fundo) | Atenção, estimativa, campo opcional não conferido |
-| **Erro** | `#C5221F` (texto/borda) / `#FCE8E6` (fundo) | Erro de validação, código inválido, divergência |
-| **Informativo** | `#1A73E8` (texto/borda) / `#E8F0FE` (fundo) | Orientações de preenchimento, referências normativas |
+| State | Text / Border | Surface | Typical use |
+| --- | --- | --- | --- |
+| Success | `#1B7F45` | `#E8F5ED` | Validated calculation, confirmed record |
+| Warning | `#9E6500` | `#FEF6E7` | Estimated rate, pending confirmation |
+| Error | `#C5221F` | `#FCE8E6` | Invalid input, validation mismatch |
+| Info | `#1A73E8` | `#E8F0FE` | Fill guidance, regulatory note |
 
-## 3. Requisitos Mandatórios de Contraste (WCAG 2.1 AA)
+## 3. Contrast Guardrails (WCAG 2.2 AA)
 
-- **Texto normal (< 18pt regular):** Razão mínima de **4.5:1** contra o fundo.
-- **Texto grande (≥ 18pt ou ≥ 14pt bold):** Razão mínima de **3:1**.
-- **Controles interativos e bordas de foco:** Razão mínima de **3:1** contra superfícies adjacentes.
-- **Atenção em temas escuros:** Cinzas médios como `#646464` atingem 5,92:1 sobre `#FFFFFF` (adequado), mas caem para 3,55:1 sobre `#000000` (insuficiente para texto normal). Use `#FFFFFF` ou cinzas claros (`#CCCCCC`) para texto legível sobre superfícies escuras.
-- **Nunca use cor como único canal de informação:** Sempre combine cor com rótulo textual, símbolo ou indicador descritivo.
+- **Normal text (`< 18pt` regular):** `>= 4.5:1` against its background. Do not round failing ratios up.
+- **Large text (`>= 18pt` or `>= 14pt` bold) and UI/focus indicators:** `>= 3:1` against adjacent surfaces.
+- **Bright accents on white:** Saturated yellows/bright accents fail text contrast on `#FFFFFF` (e.g., `#FFB817` on `#FFFFFF` is 1.73:1)—never use them for text; use them as fills with dark foreground text and borders.
+- **Mid-tone grays on dark surfaces:** `#646464` passes on `#FFFFFF` (5.92:1) but fails normal text on `#000000` (3.55:1); use `#FFFFFF` or light grays for readable text on dark backgrounds.
+- **Never use color alone:** Always combine state color with a descriptive label, icon, or symbol.

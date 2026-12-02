@@ -1,23 +1,23 @@
-# Estilo, Sintaxe e Cadência Natural
+# Style, Syntax, and Natural Cadence
 
-Diretrizes para escrita fluida e profissional em Português do Brasil.
+Guidelines for fluent, professional Brazilian Portuguese (PT-BR) writing.
 
-## 1. Estrutura das Frases
+## 1. Sentence Structure
 
-- **Ordem Direta:** Coloque quem pratica a ação no início da frase (`Sujeito + Verbo + Objeto`). A ordem inversa deve ser exceção intencional de ênfase.
-- **Períodos Curtos:** Limite cada período a uma ou duas orações completas. Quando uma frase ultrapassar 25 palavras, divida-a com ponto final.
-- **Corte de Falsas Conexões:** Evite encadear orações com *"onde"* para ideias que não denotam lugar físico (ex.: *"Criamos um relatório onde vemos..."* → *"Criamos um relatório que apresenta..."*).
+- **Direct Word Order:** Place the actor at the start of the clause (`Sujeito + Verbo + Objeto`). Use inverted order only for intentional emphasis.
+- **Short Sentences:** Limit each sentence to one or two complete clauses. Split sentences exceeding 25 words with a period.
+- **Cut False Connectors:** Avoid chaining clauses with *"onde"* when not referring to a physical location (e.g., *"Criamos um relatório onde vemos..."* → *"Criamos um relatório que apresenta..."*).
 
-## 2. Pontuação Fluida
+## 2. Fluent Punctuation
 
-- **Vírgula:** Separe orações coordenadas assindéticas e orações subordinadas adverbiais antecipadas. Não separe sujeito de predicado.
-- **Ponto e Vírgula:** Use apenas para separar itens extensos de listas ou contrapor duas orações já pontuadas internamente com vírgula.
-- **Dois Pontos:** Reserve para introduzir citações literais, listas numeradas ou uma explicação direta que resume a oração anterior.
+- **Comma:** Separate asyndetic coordinate clauses and fronted adverbial subordinate clauses. Never separate subject from predicate.
+- **Semicolon:** Use only to separate long list items or contrast two clauses that already contain internal commas.
+- **Colon:** Reserve for literal quotations, numbered lists, or a direct explanation summarizing the preceding clause.
 
-## 3. Registros de Escrita no Repositório
+## 3. Writing Registers
 
-| Tipo de Conteúdo | Registro Recomendado | Diretriz Principal |
+| Content Type | Recommended Register | Core Guideline |
 |---|---|---|
-| **Documentação Operacional** | Técnico e conciso | Fatos, passos executáveis, referências `caminho:linha`, sem adjetivos |
-| **Interfaces e UI Copy** | Direto e funcional | Rótulos com 1 a 3 palavras, mensagens de erro que explicam a solução |
-| **Comunicação Executiva** | BLUF (*Bottom Line Up Front*) | Conclusão na primeira linha, números em vez de adjetivos, prazo claro |
+| **Operational Documentation** | Technical and concise | Facts, executable steps, `path:line` references, no adjectives |
+| **Interfaces and UI Copy** | Direct and functional | 1–3 word labels, error messages that explain the fix |
+| **Executive Communication** | BLUF (*Bottom Line Up Front*) | Conclusion on line 1, numbers instead of adjectives, clear deadline |

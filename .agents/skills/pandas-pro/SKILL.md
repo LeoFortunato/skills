@@ -5,24 +5,22 @@ description: "Clean, join, aggregate, reconcile, or reshape tabular data with pa
 
 # Pandas Pro
 
-Use this skill for DataFrame transformations, especially repeated processing of spreadsheet or CSV exports. It covers data preparation rather than workbook formatting or control of a live Excel application.
+Tabular ETL and financial/fiscal reconciliation in Python (`pandas` 2.0+). For workbook formatting use `xlsx-manipulation`; for large analytical datasets or multi-table SQL pipelines, prefer **DuckDB**.
 
 ## Workflow
 
-1. Inspect columns, data types, row counts, keys, date fields, and missing values. Keep raw inputs unchanged and record the source of each input file.
-2. Normalize identifiers before joining. Preserve identifiers such as CNPJ as text, including leading zeros, and use explicit date and numeric conversions appropriate to the source locale.
-3. For joins, state expected cardinality and use `merge(validate=...)` where possible. Inspect unmatched records and unexpected row multiplication before aggregating.
-4. Aggregate at the business grain the task requires. Keep transaction dates, billing dates, and receipt dates distinct when they represent different events.
-5. Reconcile record counts and monetary totals with the source and check missing or duplicate keys. Optimize memory or chunk input only when data size justifies it.
+1. **Inspect first:** Check `.shape`, `.dtypes`, nulls, and duplicate keys; keep raw inputs untouched and record source paths.
+2. **Preserve identifiers:** Load numeric/alphanumeric CNPJ, CPF, NCM, and DF-e keys as `string` dtype (never `int`/`float`) and use explicit BR locale parsing (`cp1252`/`utf-8-sig`, `sep=";"`, `decimal=","`).
+3. **Validate joins:** Normalize keys before merging, state expected cardinality (`validate="1:1"|"1:m"|"m:1"`), and inspect `indicator=True` mismatches before aggregating.
+4. **Separate event grains:** Keep transaction, billing, competence, and settlement dates distinct; use `Decimal` or integer cents when exact cent parity is required.
+5. **Reconcile totals:** Verify pre/post row counts and monetary sums against the source. Never impute financial amounts, interpolate dates, or drop rows without an explicit business rule.
 
-Prefer clear vectorized operations, but choose the simplest correct method for the data. Do not fill missing financial values, interpolate dates, or drop rows without an explicit business rule. Use `.loc` for assignment to avoid ambiguous chained indexing.
+## References (read only what the step needs)
 
-Read only the reference relevant to the current transformation:
-
-- [DataFrame operations](references/dataframe-operations.md) for indexing, filtering, and sorting.
-- [Data cleaning](references/data-cleaning.md) for missing values, duplicates, and conversions.
-- [Aggregation and GroupBy](references/aggregation-groupby.md) for summaries and pivots.
-- [Merging and joining](references/merging-joining.md) for reconciliation across sources.
-- [Performance optimization](references/performance-optimization.md) when memory or runtime is a real constraint.
+- [`references/dataframe-operations.md`](references/dataframe-operations.md) — `.loc`/`.iloc`, boolean masks, `.assign()`, `.copy()`, MultiIndex.
+- [`references/data-cleaning.md`](references/data-cleaning.md) — BR CSV/ERP parsing, nulls, duplicates, nullable dtypes, validation.
+- [`references/aggregation-groupby.md`](references/aggregation-groupby.md) — named `.agg()`, `transform`, `pivot_table`, `melt`, window ops.
+- [`references/merging-joining.md`](references/merging-joining.md) — `merge(validate=...)`, `indicator=True`, anti-joins, `merge_asof`, `concat`.
+- [`references/performance-optimization.md`](references/performance-optimization.md) — memory profiling, vectorization, chunking, Parquet, DuckDB handoff.
 
 Adapted from [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/main/skills/pandas-pro).

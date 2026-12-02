@@ -1,24 +1,16 @@
-# Visualização de Dados e Tabelas Analíticas
+# Data Visualization & Analytical Tables
 
-Padrões para apresentação de dados quantitativos, simulações tributárias, relatórios de frete e comparativos operacionais.
+Standards for quantitative summaries, tax/financial simulations, and operational comparisons.
 
-## 1. Princípios de Clareza
+## Principles
 
-- **Proporção Tinta-Dados (Data-Ink Ratio):** Maximize a informação útil e elimine ruídos visuais decorativos. Evite fundos coloridos saturados em tabelas inteiras.
-- **Tabelas como Primeira Escolha:** Em dados financeiros e tributários, uma tabela bem estruturada supera gráficos decorativos, pois permite conferência exata de centavos e alíquotas.
-- **Gráficos em CSS Puro:** Para dashboards simples no repositório, prefira barras horizontais e indicadores construídos em CSS puro (`flex` / `width: X%`) antes de pensar em bibliotecas JS pesadas.
+- Maximize data-ink ratio: avoid saturated full-table backgrounds and decorative charts.
+- Prefer structured tables over charts for financial/tax values that require exact cent or rate auditing.
+- Build simple bars and progress indicators in pure CSS (`flex` / percentage `width`) before adding JS libraries.
 
-## 2. Formatação de Tabelas Operacionais
+## Table and KPI Formatting
 
-- **Cabeçalhos fixos ou destacados:** Use `th` semântico com fundo sutil e texto em negrito suave.
-- **Números tabulares:** Aplique `font-variant-numeric: tabular-nums;` para que dígitos ocupem a mesma largura e colunas numéricas alinhem perfeitamente.
-- **Destaque de Totais e Subtotais:** Linhas de total devem ter borda superior reforçada ou fundo ligeiramente diferenciado (`--color-surface-hover`).
-- **Alinhamento:**
-  - Textos / Nomes de impostos: Alinhados à esquerda (`left`).
-  - Datas / Códigos NCM / Status: Centralizados (`center`).
-  - Valores monetários / Alíquotas / Bases de cálculo: Alinhados à direita (`right`).
-
-## 3. Indicadores e Cartões de Resumo (KPI Cards)
-
-- Destaque o valor principal em tamanho grande (ex.: `1.5rem` a `2rem`) e posicione o rótulo descritivo imediatamente acima ou abaixo.
-- Em comparações (ex.: Alíquota Efetiva vs. Alíquota Base), exiba a variação ou delta com cor semântica moderada.
+- Apply `font-variant-numeric: tabular-nums` to all numeric columns.
+- **Alignment:** labels/tax names `left`; dates/NCM/status `center`; currency/rates/quantities `right`.
+- Highlight total/subtotal rows with a stronger top border or subtle surface contrast (`--color-surface-hover`); keep headers clear inside scrollable wrappers.
+- On KPI cards, display the main metric prominently (`1.5rem–2rem`) with its concise label adjacent and semantic deltas when comparing values.

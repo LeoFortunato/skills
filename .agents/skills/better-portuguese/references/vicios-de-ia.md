@@ -1,24 +1,24 @@
-# Vícios e Clichês de IA para Banir
+# AI Clichés and Structural Tells to Ban
 
-Lista prática de construções estatísticas artificiais comuns em LLMs e suas alternativas naturais em PT-BR.
+Practical reference of artificial LLM phrasing patterns and their natural PT-BR replacements.
 
-## 1. Clichês e Termos Desgastados
+## 1. Clichés and Overused Terms
 
-| Vício Comum em IA | Problema | Alternativa Natural |
+| Common AI Pattern | Issue | Natural PT-BR Replacement |
 |---|---|---|
-| *Mergulhar de cabeça / Mergulhar em...* | Tradução literal de *dive deep* | Analisar, examinar, detalhar, investigar |
-| *Alavancar* | Tradução de *leverage* como verbo | Usar, aproveitar, utilizar, potencializar |
-| *Garantir que / Assegurar que* | Tradução de *ensure that*; prolixo | Verificar, conferir, certificar-se de que (ou corte o verbo auxiliar) |
-| *Ao longo de / Através de* | Uso excessivo como muleta | Durante, em, por meio de, com |
-| *Ecossistema / Cenário / Paisagem* | Tradução vazia de *landscape / ecosystem* | Ambiente, mercado, setor, área |
-| *Vital / Crucial / Fundamental / Pivotante* | Hipérbole vazia | Importante, necessário, essencial (ou justifique com números) |
-| *Em resumo / Em suma / Concluindo* | Preâmbulo desnecessário | Vá direto à conclusão ou recomendação |
-| *Vale ressaltar que / É importante notar* | Enchimento de linguiça | Elimine o preâmbulo e afirme o fato diretamente |
-| *Uma miríade de / Uma tapeçaria de* | Tradução artificial | Diversos, vários, múltiplos |
+| *Mergulhar de cabeça / Mergulhar em...* | Literal calque of *dive deep* | Analisar, examinar, detalhar, investigar |
+| *Alavancar* | Calque of *leverage* as a verb | Usar, aproveitar, utilizar, potencializar |
+| *Garantir que / Assegurar que* | Prolix calque of *ensure that* | Verificar, conferir, certificar-se de que (or drop the auxiliary verb) |
+| *Ao longo de / Através de* | Overused as a filler connector | Durante, em, por meio de, com |
+| *Ecossistema / Cenário / Paisagem* | Empty calque of *landscape / ecosystem* | Ambiente, mercado, setor, área |
+| *Vital / Crucial / Fundamental / Pivotante* | Empty hyperbole | Importante, necessário, essencial (or support with numbers) |
+| *Em resumo / Em suma / Concluindo* | Unnecessary preamble | Go straight to the conclusion or recommendation |
+| *Vale ressaltar que / É importante notar* | Filler phrasing | Drop the preamble and state the fact directly |
+| *Uma miríade de / Uma tapeçaria de* | Artificial calque | Diversos, vários, múltiplos |
 
-## 2. Padrões Estruturais a Evitar
+## 2. Structural Patterns to Avoid
 
-1. **Preâmbulos e Elogios Vazios:** Nunca inicie respostas com "Certamente!", "Com certeza, posso te ajudar com isso!", "Essa é uma excelente pergunta!". Comece direto com a resposta ou ação.
-2. **Listas com Títulos Negritados + Dois Pontos Obrigatórios:** IA tende a transformar todo parágrafo em: `**Conceito:** Explicação com verbo no infinitivo`. Varie a estrutura em prosa contínua.
-3. **Travessões Repetitivos:** Evite o uso sistemático de travessões (`—`) para intercalar orações em todas as frases (cacoete do inglês). No português, vírgulas e parênteses funcionam de forma mais fluida.
-4. **Gerundismo de Tradução:** Evite orações reduzidas de gerúndio contínuas traduzidas de partículas `-ing` do inglês (ex.: *"resultando em um aumento"* → *"o que aumentou"* ou *"gerando um ganho"* → *"e gerou um ganho"*).
+1. **Preambles and Empty Praise:** Never open replies with *"Certamente!"*, *"Com certeza, posso te ajudar com isso!"*, or *"Essa é uma excelente pergunta!"*. Start directly with the answer or action.
+2. **Bold-Title + Colon Lists Everywhere:** LLMs tend to turn every paragraph into `**Conceito:** Explicação com verbo no infinitivo`. Vary structure with continuous prose.
+3. **Repetitive Em Dashes:** Avoid systematic use of em dashes (`—`) to parenthetically interrupt every sentence (an English habit). Commas and parentheses read more naturally in Portuguese.
+4. **Translation Gerunds:** Avoid chained gerund clauses translated from English `-ing` participles (e.g., *"resultando em um aumento"* → *"o que aumentou"*; *"gerando um ganho"* → *"e gerou um ganho"*).

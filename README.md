@@ -43,8 +43,9 @@ npx skills add LeoFortunato/skills --skill audit-xls
 
 ### `better-portuguese`
 
-Writes, revises, or translates online copy in natural Brazilian Portuguese,
-free from AI clichés and literal English translations.
+Writes, revises, or translates editorial Brazilian Portuguese for external
+publication (sites, social media, blogs, landing pages, presentations) and
+executive/C-level memos, free from AI clichés and literal English translations.
 
 ```bash
 npx skills add LeoFortunato/skills --skill better-portuguese
@@ -362,9 +363,10 @@ npx skills add LeoFortunato/skills --skill orchestrate
 
 ### `pandas-pro`
 
-Streamlined pandas workflow for tabular data cleaning, joining, aggregation,
-and financial/identifier reconciliation (e.g., preserving CNPJ strings and
-validating merge cardinality).
+Streamlined `pandas` 2.0+ workflow for Brazilian tabular ETL and financial/fiscal
+reconciliation (preserving CNPJ/CPF/NCM/DF-e keys as strings, BR locale CSV
+parsing, `validate=`/`indicator=True` merges, `Decimal`/cent parity, and DuckDB
+handoff).
 
 ```bash
 npx skills add LeoFortunato/skills --skill pandas-pro
@@ -491,9 +493,9 @@ npx skills add LeoFortunato/skills --skill repo-knowledge-base
 
 ### `research`
 
-Produces concise Markdown research notes answering focused technical questions
-or fact checks with primary-source citations, using Firecrawl MCP when
-available.
+Produces concise Markdown research notes (~300 words) answering focused
+technical questions or fact checks with primary-source citations and retrieval
+dates, using Firecrawl MCP when available.
 
 ```bash
 npx skills add LeoFortunato/skills --skill research
@@ -546,8 +548,9 @@ npx skills add LeoFortunato/skills --skill technical-english-writer-asd-ste100
 
 ### `ui-design`
 
-Semantic HTML and plain CSS interface standards, multi-brand design tokens, and
-WCAG AA accessibility rules without heavy frameworks.
+Semantic HTML and plain CSS interface standards, multi-brand design tokens,
+WCAG 2.2 AA accessibility rules, and a UX/visual audit checklist without heavy
+frameworks.
 
 ```bash
 npx skills add LeoFortunato/skills --skill ui-design
@@ -555,9 +558,9 @@ npx skills add LeoFortunato/skills --skill ui-design
 
 ### `xlsx-manipulation`
 
-Creates, reads, and edits standalone `.xlsx` workbooks with `openpyxl`,
-including formulas, formatting, charts, and validation, with cleaned
-host-neutral metadata.
+Creates, reads, and edits standalone `.xlsx`/`.xlsm` workbooks with `openpyxl`,
+including `keep_vba=True` preservation, `data_only=True` safety, Brazilian
+formats/tax-ID text formatting, English formulas, and post-save verification.
 
 ```bash
 npx skills add LeoFortunato/skills --skill xlsx-manipulation

@@ -1,4 +1,4 @@
-# Testes e Armadilhas Bancárias
+# Testing and Banking Integration Pitfalls
 
 ## Best Practices
 

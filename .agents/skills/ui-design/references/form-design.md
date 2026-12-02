@@ -1,25 +1,24 @@
-# Design de Formulários e Controles de Entrada
+# Form Design & Inputs
 
-Padrões para criação de formulários operacionais, consulta de parâmetros tributários e simulações fiscais.
+Patterns for operational forms, parameter inputs, and accessible inline validation.
 
-## 1. Estrutura e Escaneabilidade
+## Structure and Accessibility
 
-- **Coluna Única ou Seções Lógicas:** Organize campos em grupos temáticos com cabeçalhos claros (ex.: "Dados da Importação", "Parâmetros Fiscais", "Resultados").
-- **Largura dos Campos como Dica de Preenchimento:** A largura do campo deve refletir o dado esperado (ex.: NCM com 8 a 10 caracteres deve ser um campo curto; razão social deve ser largo).
-- **Rótulos Sempre Visíveis:** Nunca use apenas `placeholder` como rótulo; o placeholder desaparece ao digitar e prejudica a usabilidade e acessibilidade. Coloque o `<label>` sempre acima do campo.
+- Group fields into logical sections with clear headings and visible `<label for="...">` above each control; never rely on `placeholder` as a label.
+- Match field width to expected data (short for NCM/CEP, wide for corporate names).
+- Enforce `min-height: 44px` on interactive controls and keep visible focus rings (`:focus-visible`).
 
-## 2. Tipos de Campos e Formatação
+## Common Brazilian Operational Fields
 
-| Tipo de Dado | Elemento HTML / Atributos | Observação |
-|---|---|---|
-| NCM (8 dígitos) | `<input type="text" maxlength="10" placeholder="0000.00.00">` | Aceitar máscara ou digitação pura |
-| Valores Monetários | `<input type="number" step="0.01" min="0">` | Prefixo `R$` ou `US$` visual em label ou badge |
-| Alíquotas (%) | `<input type="number" step="0.01" min="0" max="100">` | Sufixo `%` visual |
-| Seleção de Poucas Opções (≤ 4) | `<div role="radiogroup">` com radio buttons | Todas as opções visíveis reduzem cliques |
-| Seleção de Múltiplas Opções (> 4) | `<select>` nativo | Simples, confiável e acessível em qualquer dispositivo |
+| Data type | Input pattern | Note |
+| --- | --- | --- |
+| NCM (8 digits) | `<input type="text" maxlength="10" placeholder="0000.00.00">` | Accept masked or raw digits |
+| Currency (`R$`/`US$`) | `<input type="number" step="0.01" min="0">` | Show currency unit in label/prefix |
+| Tax rate (`%`) | `<input type="number" step="0.01" min="0" max="100">` | Show `%` suffix |
+| Few choices (`<= 4`) | `<div role="radiogroup">` + radio inputs | Keep all options visible |
+| Many choices (`> 4`) | Native `<select>` | Accessible across devices |
 
-## 3. Validação e Feedback
+## Inline Validation
 
-- **Validação inline amigável:** Valide no evento de perda de foco (`blur`) ou ao submeter.
-- **Posicionamento de Erros:** Exiba mensagens de erro diretamente abaixo do campo correspondente, em texto legível e cor semântica de erro.
-- **Acessibilidade:** Vincule rótulo e campo via `for` e `id`. Em campos com erro, inclua `aria-invalid="true"` e aponte a mensagem com `aria-describedby="id-do-erro"`.
+- Validate on `blur` or submit; place target-locale error text directly below the field using error semantic color + descriptive text.
+- Bind labels with `for`/`id`, and set `aria-invalid="true"` plus `aria-describedby="<error-id>"` on invalid controls.

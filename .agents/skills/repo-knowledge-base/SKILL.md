@@ -76,7 +76,7 @@ Use before commit/PR or when asked to "audit docs".
    - Transversals: `conhecimento/knowledge-base/` has company profiles + consolidated view? `conhecimento/oportunidades/backlog.md` exists and follows the simple schema?
    - `AGENTS.md`/`CHANGELOG.md` consistent? No unspecified systems? Sensitive data alerts respected?
 2. Output: report `OK / Warning / Missing` with `file:line` and action. Do not auto-correct without confirmation.
-3. Automation from repo root: `python .agents/skills/repo-knowledge-base/scripts/audit_docs.py` (terminal report; `--output <path>` saves without overwriting) and `python .agents/skills/repo-knowledge-base/scripts/scaffold_workflow.py <name> --domain <domain> --type <solution-folder>`.
+3. Automation from repo root: `python .agents/skills/repo-knowledge-base/scripts/audit_docs.py` (terminal report; `--strict` exits `1` on `Falta`; `--output <path>` saves without overwriting) and `python .agents/skills/repo-knowledge-base/scripts/scaffold_workflow.py <name> --domain <domain> --type <solution-folder>`.
 
 ## 4. Root Knowledge Base (transversal)
 
@@ -113,6 +113,6 @@ Columns: `ID | Titulo | Dominio | Origem | Impacto | Esforco | Status | Dono | W
 
 - `scripts/scaffold_workflow.py` — `python .agents/skills/repo-knowledge-base/scripts/scaffold_workflow.py my-workflow --domain reconciliacao --type analises-e-planilhas` (run from root)
 - `scripts/scaffold_knowledge_base.py` — `python .agents/skills/repo-knowledge-base/scripts/scaffold_knowledge_base.py` (creates root structure; run from root)
-- `scripts/audit_docs.py` — `python .agents/skills/repo-knowledge-base/scripts/audit_docs.py` validates workflows + root KB + opportunities and prints report; `--output <path>` saves without overwriting (run from root)
+- `scripts/audit_docs.py` — `python .agents/skills/repo-knowledge-base/scripts/audit_docs.py` validates workflows + root KB + opportunities and prints report; `--strict` exits `1` on `Falta` findings and `--output <path>` saves without overwriting (run from root)
 - `assets/templates/` — `workflow-readme.md`, `overview.md`, `reconciliation.md`, `docs-index.md`, `adr.md`, `knowledge-base-empresa.md`, `knowledge-base-matriz.md`, `glossario.md`, `oportunidades-backlog.md`
 - `references/` — `domain-taxonomy.md`, `knowledge-base-schema.md`, `opportunities-schema.md`, `layouts.md`, `manifest-schema.md`, `validation-checklist.md`
