@@ -1,11 +1,23 @@
 #!/usr/bin/env python3
 """Package a skill folder into a distributable .skill file (zip)."""
 
+import argparse
 import sys
 import zipfile
 from pathlib import Path
 
 from quick_validate import validate_skill
+
+EXCLUDED_NAMES = {".DS_Store"}
+EXCLUDED_PARTS = {"__pycache__"}
+EXCLUDED_SUFFIXES = {".pyc", ".pyo"}
+
+
+def should_exclude(path, root):
+    rel = path.relative_to(root)
+    if path.name in EXCLUDED_NAMES or path.suffix in EXCLUDED_SUFFIXES:
+        return True
+    return any(part in EXCLUDED_PARTS for part in rel.parts)
 
 
 def package_skill(skill_path, output_dir=None):
@@ -29,9 +41,9 @@ def package_skill(skill_path, output_dir=None):
     skill_file = output_path / f"{skill_path.name}.skill"
 
     try:
-        with zipfile.ZipFile(skill_file, 'w', zipfile.ZIP_DEFLATED) as zipf:
-            for fp in skill_path.rglob('*'):
-                if fp.is_file():
+        with zipfile.ZipFile(skill_file, "w", zipfile.ZIP_DEFLATED) as zipf:
+            for fp in sorted(skill_path.rglob("*")):
+                if fp.is_file() and not should_exclude(fp, skill_path):
                     arcname = fp.relative_to(skill_path.parent)
                     zipf.write(fp, arcname)
                     print(f"  Added: {arcname}")
@@ -43,10 +55,14 @@ def package_skill(skill_path, output_dir=None):
 
 
 def main():
-    if len(sys.argv) < 2:
-        print("Usage: python package_skill.py <path/to/skill-folder> [output-directory]")
-        sys.exit(1)
-    result = package_skill(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None)
+    parser = argparse.ArgumentParser(
+        description="Validate and package an Agent Skill directory into a .skill archive."
+    )
+    parser.add_argument("skill_folder", help="Path to the skill directory")
+    parser.add_argument("output_directory", nargs="?", help="Optional output directory (defaults to CWD)")
+    args = parser.parse_args()
+
+    result = package_skill(args.skill_folder, args.output_directory)
     sys.exit(0 if result else 1)
 
 

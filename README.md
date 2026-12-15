@@ -165,17 +165,6 @@ npx skills add LeoFortunato/skills --skill fixed-income-portfolio
 
 *Note: Adapted for Brazil from [anthropics/financial-services](https://github.com/anthropics/financial-services).*
 
-### `goal-prompt-writer`
-
-Creates, reviews, and refines durable prompts for long-running coding work. It
-helps define scope, constraints, validation checkpoints, approval boundaries,
-and stopping conditions without assuming a particular assistant, command
-syntax, model, or host platform.
-
-```bash
-npx skills add LeoFortunato/skills --skill goal-prompt-writer
-```
-
 ### `grilling`
 
 Stress-tests plans, designs, and decisions through relentless frontier-based
@@ -427,21 +416,13 @@ Brazil through concise, evidence-based HTML feasibility studies.
 npx skills add LeoFortunato/skills --skill product-review
 ```
 
-### `prompt-enhancer`
-
-Refines, reviews, and structures draft prompts and persistent `/goal` objectives
-into Technical English prompt contracts with model tier and reasoning effort
-recommendations.
-
-```bash
-npx skills add LeoFortunato/skills --skill prompt-enhancer
-```
-
 ### `prompt-refine`
 
-Refines draft prompts, task descriptions, bug reports, and debug findings into
-concise, copy-ready prompt contracts across `simple`, `advanced`, `goal`, and
-`subagents` modes without meta-prompt framing.
+Consolidated prompt-refinement skill that turns draft prompts, task
+descriptions, bug reports, debug findings, or failing prompts into lean,
+copy-ready Technical English prompt contracts across `simple`, `advanced`,
+`goal`, and `subagents` modes (with on-demand references for `goal` and
+`subagents`).
 
 ```bash
 npx skills add LeoFortunato/skills --skill prompt-refine

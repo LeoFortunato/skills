@@ -7,10 +7,8 @@
       "description": "Skills for defining bounded and verifiable agent work, prompts, alignment interviews, session recovery, and skill authoring.",
       "skills": [
         "codex-session-recovery",
-        "goal-prompt-writer",
         "grilling",
         "orchestrate",
-        "prompt-enhancer",
         "prompt-refine",
         "skill-factory"
       ]
